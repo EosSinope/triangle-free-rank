@@ -1,0 +1,13 @@
+The minimum rank of a triangle-free matrix
+
+The development builds on material from Left to Solve (https://lefttosolve.com).
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+See LICENSE for the Apache License, Version 2.0.
+
+TriangleFreeRank/Basic.lean adapts the column-basis factorization from
+the reduction mo-266531.R1 by @UlteriorAI, with local notation and proof changes.
+https://github.com/lefttosolve2/open-math-agents/blob/5fb9bd2597ce2bdd08420d940b7f4fa659b0ad67/reductions/mo-266531.R1.lean
+
+TriangleFreeRank/Lift.lean generalizes the signed construction submitted by
+@UsernameUsername11 in https://github.com/lefttosolve2/open-math-agents/pull/272058
+from the four-cycle matrix to an arbitrary signed seed.

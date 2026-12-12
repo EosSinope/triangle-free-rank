@@ -1,0 +1,1 @@
+import TriangleFreeRank.Results
