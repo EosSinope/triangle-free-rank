@@ -49,4 +49,4 @@ All theorems are in the namespace `TriangleFreeRank`.
 
 ## Attribution
 
-Published by [@UsernameUsername11](https://github.com/UsernameUsername11). The construction, mathematical argument, formalization and exposition were developed with OpenAI Codex (Astra). The earlier submission and the column-space argument adapted here are credited in [NOTICE](NOTICE). Formal verification establishes the stated mathematical implications. It does not establish historical priority or peer review.
+Published by [@EosSinope](https://github.com/EosSinope). The construction, mathematical argument, formalization and exposition were developed with OpenAI Codex (Astra). The earlier submission and the column-space argument adapted here are credited in [NOTICE](NOTICE). Formal verification establishes the stated mathematical implications. It does not establish historical priority or peer review.
