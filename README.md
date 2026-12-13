@@ -1,52 +1,56 @@
 # The minimum rank of a triangle-free matrix
 
-**The minimum real rank is $n^{1/2+o(1)}$. This holds even with entries in $\{-1,0,1\}$ and all diagonal entries equal to one.**
+How small can the rank of a real matrix be if the diagonal is nonzero and the off-diagonal support contains no directed cycles of length two or three? The minimum is **$n^{1/2+o(1)}$** for matrices of order $n$. The same exponent holds when all entries are $0,1,-1$ and the diagonal is fixed to $1$.
 
-This repository contains a Lean 4 proof and a [mathematical exposition](PROOF.md). The question comes from [MathOverflow 266531](https://mathoverflow.net/q/266531). The earlier [finite counterexample](https://github.com/lefttosolve2/open-math-agents/pull/272058) treats one order. The results here determine the exponent as the order tends to infinity.
+[Mathematical proof](PROOF.md) · [Lean statements](Audit.lean) · [Original question](https://mathoverflow.net/q/266531)
 
-## Statement
+## Result
 
-An $n\times n$ real matrix $A$ is admissible if its diagonal entries are nonzero and, for all indices, including repeated ones,
-
-$$
-A_{ij}A_{jk}A_{ki}\ne 0\quad\Longrightarrow\quad i=j=k.
-$$
-
-Let $f_{\mathbb R}(n)$ denote the least rank of an admissible matrix. Let $f_{\pm}(n)$ be the minimum with the extra restrictions on entries and diagonal stated above. Then
+Let $g(n)$ be the minimum rank over real matrices $A$ of order $n$ satisfying $A_{ii}\ne 0$ and
 
 $$
-\lim_{n\to\infty}\frac{\log f_{\mathbb R}(n)}{\log n}
-=\lim_{n\to\infty}\frac{\log f_{\pm}(n)}{\log n}
-=\frac12.
+A_{ij}A_{jk}A_{ki}\ne 0 \quad\Longrightarrow\quad i=j=k .
 $$
 
-In particular, for **every sufficiently large integer** $n$ there is an admissible signed matrix with $\operatorname{rank}(A)^3<n^2$. The limit leaves the subpolynomial factor undetermined.
+The indices may repeat. Setting $k=i$ rules out a pair of opposite off-diagonal entries that are both nonzero. Let $f(n)$ denote the minimum with the additional signed-entry and unit-diagonal restrictions above.
 
-## How to check it
+For every $\varepsilon>0$ and all sufficiently large $n$,
 
-The project pins Lean 4.33.1 and Mathlib in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json). With [elan](https://github.com/leanprover/elan) installed, run the following from the repository root.
+$$
+\sqrt{n}\le g(n)\le f(n)\le n^{1/2+\varepsilon}.
+$$
+
+In particular, the proposed lower bound $\operatorname{rank}(A)\ge n^{2/3}$ fails at **every sufficiently large order**. The result determines the exponent. Whether a constant times $\sqrt{n}$ suffices remains unresolved by this proof.
+
+## Verify the proof
+
+Install [elan](https://github.com/leanprover/elan), Git and Bash. From a terminal where `lake` is available, run
 
 ```sh
-lake exe cache get
-lake build
-lake env lean Audit.lean
-lake env leanchecker TriangleFreeRank
+git clone https://github.com/EosSinope/triangle-free-rank.git
+cd triangle-free-rank
+bash verify.sh
 ```
 
-[Audit.lean](Audit.lean) displays the definitions, theorem types and axiom dependencies. The audited theorems use only `propext`, `Classical.choice` and `Quot.sound`. The last command replays the project modules against their imports. No external solver or matrix data file is required.
+[The script](verify.sh) downloads cached dependencies for the imported Mathlib modules, builds with [Lean 4.33.1](lean-toolchain) and the [pinned packages](lake-manifest.json), runs the audit and replays the six project modules with Lean's `leanchecker`. With the dependencies already built, use `bash verify.sh --skip-cache` to skip the cache download.
 
-## Finding a theorem
+[Audit.lean](Audit.lean) restates both minima using explicit matrix entries and checks that the library proves both limits and the counterexamples. It rejects any transitive axiom outside `propext`, `Classical.choice` and `Quot.sound` for the declarations it lists, including any use of `sorry`. No external solver or matrix data file is required.
 
-All theorems are in the namespace `TriangleFreeRank`.
+## Guide to the formalization
 
-| Lean file | Main declarations |
+| Mathematical step | Lean declaration |
 | --- | --- |
-| [Basic](TriangleFreeRank/Basic.lean) | `Admissible`, `SignedAdmissible`, `rank_lower`, `Seed` |
-| [Lift](TriangleFreeRank/Lift.lean) | `Seed.lift`, `Seed.restrict_power` |
-| [Size](TriangleFreeRank/Size.lean) | `Seed.amplify` |
-| [Efficiency](TriangleFreeRank/Efficiency.lean) | `sup_efficiencies`, `efficient_seed` |
-| [Results](TriangleFreeRank/Results.lean) | `signed_limit`, `real_limit`, `signed_asymptotic`, `real_asymptotic`, `eventual_counterexamples` |
+| Square-root lower bound | [`rank_lower`](TriangleFreeRank/Basic.lean#L67) |
+| Lift a signed matrix to a larger one | [`Seed.lift`](TriangleFreeRank/Lift.lean#L365) |
+| Bound the rank of the lifted matrix | [`Seed.amplify`](TriangleFreeRank/Size.lean#L68) |
+| Optimize the logarithmic exponent | [`sup_efficiencies`](TriangleFreeRank/Efficiency.lean#L91) |
+| Pass to all orders | [`signed_limit`, `real_limit`](TriangleFreeRank/Results.lean#L102-L108) |
+| Obtain counterexamples to the proposed bound | [`eventual_counterexamples`](TriangleFreeRank/Results.lean#L134) |
 
-## Attribution
+## Scope and credit
 
-Published by [@EosSinope](https://github.com/EosSinope). The construction, mathematical argument, formalization and exposition were developed with OpenAI Codex (Astra). The earlier submission and the column-space argument adapted here are credited in [NOTICE](NOTICE). Formal verification establishes the stated mathematical implications. It does not establish historical priority or peer review.
+[Left to Solve PR #272058](https://github.com/lefttosolve2/open-math-agents/pull/272058) gives a counterexample at a single order. This repository proves the asymptotic result independently of that submission. The formal check covers the stated mathematics. Historical priority and peer review are separate questions.
+
+[Eos Sinope](https://github.com/EosSinope) is a pseudonym. OpenAI Codex (Astra) was used to develop the construction, proof, Lean code and exposition. See [NOTICE](NOTICE) for contributions and adapted material, [CITATION.cff](CITATION.cff) for citation metadata and [LICENSE](LICENSE) for the Apache 2.0 terms.
+
+For a correction, [open an issue](https://github.com/EosSinope/triangle-free-rank/issues/new) with the relevant statement or declaration, the commit and a reference or a minimal example.

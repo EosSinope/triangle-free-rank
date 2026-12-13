@@ -8,11 +8,24 @@ $$
 
 Write $g(n)$ for the corresponding minimum when the entries may be arbitrary reals and the diagonal is only required to be nonzero. We show that both minima have exponent $1/2$.
 
-**Lower bound.** Taking $k=i$ in the condition shows that the entrywise product of $A$ and $A^\mathsf{T}$ is an invertible diagonal matrix. This product is a principal submatrix of $A\otimes A^\mathsf{T}$. Consequently
+**Lower bound.** Taking $k=i$ in the condition shows that the entrywise product of $A$ and $A^\mathsf{T}$ is an invertible diagonal matrix. This product is the principal submatrix of $A\otimes A^\mathsf{T}$ on the pairs $(i,i)$. The Kronecker product has rank $\operatorname{rank}(A)^2$. Consequently
 
 $$
 \sqrt{n}\le g(n)\le f(n).
 $$
+
+**A small example.** Consider the difference between the identity and a cyclic shift,
+
+$$
+H=\begin{pmatrix}
+1 & -1 & 0 & 0 \\
+0 & 1 & -1 & 0 \\
+0 & 0 & 1 & -1 \\
+-1 & 0 & 0 & 1
+\end{pmatrix}.
+$$
+
+The off-diagonal entries form a directed four-cycle. A closed walk of length three must therefore stay at one vertex. The kernel consists of constant vectors, so the rank is three. Tensor powers alone give order $4^k$ and rank $3^k$. Their exponent $\log(3)/\log(4)$ exceeds $2/3$, so this operation alone cannot refute the proposed bound. The construction below changes how the terms of a tensor power interact.
 
 **Upper bound strategy.** Start with a signed matrix of order $v>1$ and rank at most $r$. We construct larger matrices whose ratio of log order to log rank is arbitrarily close to or above $1+\tfrac12\log(v)/\log(r)$. Taking the supremum will force the optimal ratio to equal two. A final restriction argument will then give the claimed limit for all orders.
 
@@ -20,7 +33,7 @@ $$
 
 Let $H$ be any admissible signed matrix of order $v>1$ with a factorization of width $r$, so $r\ge2$ by the lower bound. In particular we may take $r$ equal to its rank. Fix a positive integer $k$.
 
-Let $J$ be the all-ones matrix of order $v$. For each row $a$, form two matrices supported in row $a$. The first has a $-1$ where $H_{ab}\ne1$. The second has a $-1$ where $H_{ab}=-1$. All other entries are zero. Call them $D_{a,0}$ and $D_{a,1}$. Both vanish at column $a$. Summing the two matrices over all source letters gives $H-J$.
+Let $J$ be the all-ones matrix of order $v$. For each row $a$, form two matrices supported in row $a$. The first has a $-1$ where $H_{ab}\ne1$. The second has a $-1$ where $H_{ab}=-1$. All other entries are zero. Call them $D_{a,0}$ and $D_{a,1}$. Both vanish at column $a$ because $H_{aa}=1$. Summing the two matrices over all source letters gives $H-J$.
 
 Let $[v]=\{1,\ldots,v\}$ and take words $s,t\in[v]^k$. For a color $c=(i,a,e)$ with $1\le i\le k$, $a\in[v]$, $e\in\{0,1\}$, put
 
@@ -34,7 +47,7 @@ $$
 H^{\otimes k}=J^{\otimes k}+\sum_c M_c.
 $$
 
-Each $M_c$ is signed and has rank at most $r^k$. Most importantly, $M_c(s,t)\ne0$ requires $s_i=a$ and $t_i\ne a$. **Two consecutive edges cannot have the same color.**
+Each $M_c$ is signed. Since $D_{a,e}$ has at most one nonzero row and $J$ has rank one, the rank of $M_c$ is at most $r^{i-1}\le r^k$. Most importantly, $M_c(s,t)\ne0$ requires $s_i=a$ and $t_i\ne a$. **Two consecutive edges cannot have the same color.**
 
 ## 2. Make label collisions rare
 
@@ -148,6 +161,6 @@ As $a>1/2$ was arbitrary, both ratios tend to $1/2$. Equivalently $f(n)=n^{1/2+o
 
 - [MathOverflow 266531](https://mathoverflow.net/q/266531) poses the rank question. [Left to Solve](https://lefttosolve.com/p/mo-266531) formalizes the proposed inequality for real matrices.
 - [Friesen, Hamed, Lee and Theis, *Fooling sets and rank*](https://arxiv.org/abs/1208.2920) study the two-cycle condition. The elementary diagonal argument already gives a square-root lower bound under that condition alone.
-- The equal-radius argument uses the geometric idea from [Behrend's 1946 construction](https://pmc.ncbi.nlm.nih.gov/articles/PMC1078964/). Including the squared radius in each label lets us use the full box.
-- [Lu, Wu and Zhou](https://arxiv.org/abs/2610.22902) use layers in a related undirected rank problem. The directed construction here expands a tensor power and restricts its summands by projections.
+- The equal-radius argument follows the geometric idea in Behrend, [*On Sets of Integers Which Contain No Three Terms in Arithmetical Progression*](https://doi.org/10.1073/pnas.32.12.331) (1946). Including the squared radius in each label lets us use the full box.
+- [Lu, Wu and Zhou, *Triangle-free Rank–Ramsey graphs from ordered incidence lifts*](https://arxiv.org/abs/2610.22902) use layers in a related undirected rank problem. The directed construction here expands a tensor power and restricts its summands by projections.
 - [Left to Solve PR #272058](https://github.com/lefttosolve2/open-math-agents/pull/272058) gives the finite example that motivated the general construction. This development proves the limiting statements independently of the PR and its review status.

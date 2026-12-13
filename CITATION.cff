@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+type: software
+title: "The minimum rank of a triangle-free matrix"
+message: "Please cite this Lean formalization with the Git commit you used. The author publishes under a pseudonym."
+authors:
+  - family-names: Sinope
+    given-names: Eos
+    website: "https://github.com/EosSinope"
+repository-code: "https://github.com/EosSinope/triangle-free-rank"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - extremal combinatorics
+  - minimum rank
+  - directed graphs
